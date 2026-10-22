@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
-    "build:cpanel": "next build && node scripts/prepare-cpanel.js",
-    "start": "next start -p 3000",
+    "dev": "node init && next dev -p 3000",
+    "build": "node init && next build",
+    "export:zip": "next build && py package_out.py",
+    "build:cpanel": "node init && next build && node scripts/prepare-cpanel.js",
+    "start": "node init && next start -p 3000",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
   },
